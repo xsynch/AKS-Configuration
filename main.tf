@@ -8,10 +8,11 @@ resource "azurerm_kubernetes_cluster" "main" {
   resource_group_name          = azurerm_resource_group.main.name
   location                     = var.primary_location
   default_node_pool {
-    name = "ak-np-${var.application_name}-${var.environment}"
+    name = "aknp${var.application_name}${var.environment}"
     node_count = 2
     vm_size = "Standard_D2_v2"
   }
+  dns_prefix = var.application_name
 
   identity {
     type = "SystemAssigned"
@@ -20,7 +21,7 @@ resource "azurerm_kubernetes_cluster" "main" {
     network_profile {
       network_plugin = "azure"
     }
-    automatic_upgrade_channel = "none"
+    
 
 
   tags = {

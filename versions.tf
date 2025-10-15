@@ -5,6 +5,12 @@ terraform {
       version = "~> 4.48.0"
     }
   }
+  cloud {
+    organization = "tfe-jstrickland-dev"
+    workspaces {
+      name = "ws-aks-demo-dev"
+    }
+  }
 }
 
 provider "azurerm" {

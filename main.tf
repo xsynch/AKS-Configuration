@@ -26,5 +26,6 @@ resource "azurerm_kubernetes_cluster" "main" {
 
   tags = {
     ENV = var.environment
+    Department = "development"
   }
 }
